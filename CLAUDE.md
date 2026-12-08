@@ -259,7 +259,7 @@ picked  = <寫成卡片的張數>
    - L1 web cache (`webscrape_cache.json`)：用 `url` + `summary` 摘關鍵句
    - L2 PubMed (`authors_cache.json`)：用 `https://pubmed.ncbi.nlm.nih.gov/{pmid}/` + `abstract` 摘
    - L3 CrossRef (`journals_cache.json`)：用 `https://doi.org/{doi}` + `abstract_digest` 摘
-   - L4 X.com (`tweets.db`)：用 tweet `url` + `content` 整句（推文夠短直接用全文）
+   - L4 X.com（`tweets.db`）**不要寫進 footnote，也不要出現在讀者版面**。`cloud/finalize.py` 的 `extra_checks` 看到稿內的 `x.com` 或 `twitter.com` 就拒絕（測試：`tests/test_cloud_scripts.py` 的 `test_x_com_link_is_rejected`、`test_twitter_com_link_is_rejected`）。推文只當後端線索：要採用其中的觀點，footnote 改引原始 blog／論文，走上面的 L1／L2／L3，不要用推文 URL 或內文當出處。
 6. **footnote 集中放在文章最末**（H2 `## 引用` 區塊），不要散在每段下方
 7. **footnote 編號格式**：用語意化 ID `[^smith-04-23]` `[^caan-af]` 不用流水號 `[^1]`，文件改動時不會錯亂
 8. **footnote 是唯一逐句出處**，別把 reference 再重複塞進 Tier-3 延伸段或 front matter 策展數字（`scanned`/`picked` 只放計數，不放引用）

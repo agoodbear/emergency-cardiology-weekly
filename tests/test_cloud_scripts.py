@@ -125,6 +125,11 @@ def test_x_com_link_is_rejected():
     assert any("X.com" in p for p in fz.extra_checks(art, "2026-W45"))
 
 
+def test_twitter_com_link_is_rejected():
+    art = GOOD + "\n[推文](https://twitter.com/smithECGBlog/status/1)\n"
+    assert any("X.com" in p for p in fz.extra_checks(art, "2026-W45"))
+
+
 def test_practice_changes_count():
     art = GOOD.replace('  - text: "c"\n', "")
     assert any("practiceChanges" in p for p in fz.extra_checks(art, "2026-W45"))
