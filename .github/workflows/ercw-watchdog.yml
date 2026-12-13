@@ -52,7 +52,7 @@ jobs:
           [ "$SCHEDULE" = "0 1 * * *" ] && exit "$failed"
 
           # ① 週日 14:00：本週有沒有產出
-          week=$(TZ=Asia/Taipei python3 -c "from datetime import date;d=date.today();print(f'{d.isocalendar()[0]}-W{d.isocalendar()[1]:02d}')")
+          week=$(TZ=Asia/Taipei python3 -c "from datetime import date, timedelta;d=date.today();d-=timedelta(days=(d.weekday()+1)%7);print(f'{d.isocalendar()[0]}-W{d.isocalendar()[1]:02d}')")
           if gh api "repos/$BLOG/contents/content/er-cardio-weekly/$week/index.md?ref=hugo-source" >/dev/null 2>&1; then
             echo "$week 已在 hugo-source"; exit "$failed"
           fi
